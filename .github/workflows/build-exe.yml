@@ -24,10 +24,22 @@ jobs:
             python build_exe.py $_.FullName
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
-      - name: Publish to Releases (tag "latest", created automatically)
-        uses: softprops/action-gh-release@v2
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: latest
-          name: Установщики (последняя сборка)
-          make_latest: true
-          files: dist/*.exe
+          name: Cursor-Installer
+          path: |
+            dist/**
+            build/**
+          if-no-files-found: error
+          
+
+
+
+
+
+
+
+
+
+         
